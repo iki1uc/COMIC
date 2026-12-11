@@ -1,0 +1,130 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R IST LEITER — ANIME / MANGA → COMIC CAPTURE</title>
+<style>body{margin:0;background:#0b0a12;color:#f5eedd;font:14px/1.5 system-ui,sans-serif;padding:18px}h1{color:#ffd700}h2{color:#7ee8ff}.box{border:1px solid #444;background:#15141f;padding:14px;margin:12px 0;border-radius:12px}.ladder{display:flex;gap:8px;flex-wrap:wrap}.rung{border:2px solid #ffd700;padding:10px 12px;border-radius:10px;text-align:center;min-width:90px;background:#1a1705}.rung.on{background:#ffd700;color:#000;font-weight:900}.rung small{display:block;opacity:.7}button{background:#ffd700;border:0;padding:10px 14px;border-radius:8px;font-weight:800;cursor:pointer;margin:4px 4px 4px 0}button.sec{background:#222;color:#fff;border:1px solid #555}input,select,textarea{width:100%;padding:10px;margin:6px 0;background:#0a0a12;color:#fff;border:1px solid #555;border-radius:8px}pre{white-space:pre-wrap;background:#000;padding:12px;border-radius:10px;color:#9ee7ff}.panel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.panel div{border:1px dashed #777;padding:10px;min-height:90px;border-radius:8px;background:#0f0e18}.tag{display:inline-block;border:1px solid #ffd700;padding:2px 8px;border-radius:99px;font-size:12px;margin:2px}.ok{color:#7cfc9a}</style></head>
+<body>
+<h1>R IST LEITER 🪜</h1>
+<p><b>R = LEITER, nicht nur TURM.</b> R steht, R hält, R trägt hoch.<br><b>WEG:</b> LEITER → STROM → LEITER → CONTENT → STORY<br><b>START:</b> ANIME / MANGA — nicht alles, nur 1 Story, 1 Comic.<br><b>HALT = ZIEL</b> — ALT bleibt Zeuge. Deine 3 Dateien werden nicht angefasst.</p>
+
+<div class="box"><h2>1 · DIE LEITER — 7 SPROSSEN</h2>
+<div class="ladder" id="leiter"></div>
+<p id="leiterOut">Sprosse 0 / 7 — HALT = OFFEN</p>
+<p><b>Regel:</b> 1 Sprosse = 1 Schritt. Kein Springen. Kein Fallen. Erst HALT, dann nächste Sprosse.</p></div>
+
+<div class="box"><h2>2 · STROM → CONTENT → STORY</h2>
+<p>⚡ <b>STROM:</b> Energie da? GEBEN &gt; NEHMEN? Wenn nein → erst auffüllen, kein Capture.<br>
+🪜 <b>LEITER:</b> R trägt Strom nach oben, 1 Sprosse pro Mal.<br>
+📄 <b>CONTENT:</b> 1 Bild / 1 Panel / 1 Text = 1 Pos.<br>
+📖 <b>STORY:</b> 3 Panels = 1 Seite. 1 Seite = 1 Zeuge.</p>
+<label>STROM GEBEN <input id="geben" type="number" value="81"></label>
+<label>STROM NEHMEN <input id="nehmen" type="number" value="40"></label>
+<button onclick="strom()">STROM PRÜFEN</button><p id="stromOut">Noch kein Strom-Check.</p></div>
+
+<div class="box"><h2>3 · START: ANIME / MANGA — 1 STORY WÄHLEN</h2>
+<p>Wähle 1 — nur 1. Die anderen bleiben Zeuge.</p>
+<div id="stories"></div>
+<p id="storyOut">Noch keine Story gewählt.</p></div>
+
+<div class="box"><h2>4 · H B T Q D F + T → ZUERST ZU COMIC</h2>
+<p><b>H</b> = HALT · <b>B</b> = BERECHNEN B=(der+die+das)/3 · <b>T</b> = TRAGEN / TUN · <b>Q</b> = QUELLE · <b>D</b> = DURCHGANG / DABEI · <b>F</b> = FORMEN / FERTIG · <b>T</b> = TREFFEN / CAPTURE → COMIC</p>
+<p><b>Reihenfolge ist fest:</b> H → B → T → Q → D → F → <b>T = COMIC CAPTURE</b>. T am Ende geht zuerst zu Comic, nicht zu was anderem.</p>
+<div class="ladder" id="hb"></div>
+<p id="hbOut">H B T Q D F T: 0 / 7 — HALT = OFFEN</p></div>
+
+<div class="box"><h2>5 · COMIC CAPTURE — COMIC</h2>
+<label>COMIC-TITEL <input id="titel" value="R LEITER — ANIME 01"></label>
+<label>FIGUR / HELD <input id="held" value="R — LEITER-MANN"></label>
+<label>K — KÖNIG LÄUFT? <select id="k"><option>♚ K läuft — Mitte 41 → HOME 40</option><option>♚ K hält — HALT</option></select></label>
+<label>R — LEITER HÄLT? <select id="r"><option>♜ R hält — Leiter steht</option><option>♜ R trägt — 1 Sprosse hoch</option></select></label>
+<div class="panel">
+<div><b>PANEL 1</b><textarea id="p1">BLI.TZ — sehen. R steht als Leiter. K steht unten.</textarea></div>
+<div><b>PANEL 2</b><textarea id="p2">DON.NER — hören. Strom kommt. R trägt 1 Sprosse.</textarea></div>
+<div><b>PANEL 3</b><textarea id="p3">HALT = ZIEL. K 1 Schritt. R hält. Zeuge steht.</textarea></div>
+</div>
+<label>FOTO / PANEL HOCHLADEN (nur Browser-Upload, kein Server-Kopie) <input id="foto" type="file" accept="image/*"></label>
+<div id="fotoOut"></div>
+<button onclick="capture()">📸 COMIC CAPTUREN → ZEUGE</button>
+<button class="sec" onclick="exportZeuge()">ZEUGE ALS JSON</button>
+<button class="sec" onclick="neu()">NEUER COMIC (ZEUGE bleibt)</button>
+<pre id="captureOut">Noch kein Capture.</pre></div>
+
+<div class="box"><h2>FILES — GO TO FILE — 1 NAME = 1 FUNKTION = 1 DATEI = 1 POS</h2>
+<p><b>t</b> = klein / unten · <b>T</b> = groß / oben · <b>NC</b> = Kern · <b>L</b> = Leiter / Linie · <b>R</b> = LEITER / TURM / HALTEN<br>
+<b>Regel:</b> Nichts umbenannt, nichts gelöscht, nichts verschoben. Nur gelesen, nur Zeuge. H B T Q D F + T gehen zuerst zu Comic.</p>
+<pre>t
+  T
+  NC
+  L
+  HOLO.engine.js
+  HOLO.room.js
+  L.mode
+  NC.room.js
+  RAWATOR.geo.json
+  RAWATOR.id.json
+  README.md
+  RESPO.room.js
+  SYS.js
+  atom.js
+  axiom.js
+  beam.js
+  beam.json
+  core.js
+  index.html
+  molecule.js
+  rawator-81.js
+  rawator-life.js
+  rawator.js
+R
+  ID.html
+  README.md
+  geo.md
+  index.html
+  rechts.mode
+boerse
+  API.raw / API.system.js / ID.html / README.md / genie.js / index.html / push.js / schwankung.mode / stand.js / time.js
+industry
+  API.raw / API.system.js / ID.html / README.md / genie.js / index.html / pover.mode / push.js / stand.js / time.js
+kernel
+  1.js 2.js 3.js 4.js 5.js 6.js 7.js 8.js 9.js / sli.mode.js
+markt
+  API.raw / API.system.js / ID.html / README.md / bewegung.mode / genie.js / index.html / main.js / push.js / stand.js / time.js
+BOOT.geo
+  NC.system / OS.loader / OS.sysview / README.md / boot.js / id.html / index.html / masterboot.js / masterboot.start / realwert.md / start.boot / start.js / tmp.boot
+ROOT.tmp
+  core / industry / lauf / rolle / weg
+  CONTINUUM_BRIDGE.js / EARN_VECTOR.md / ID.html / QI.me / README.md / SYS.VEC / VEC..js / VECTOR.js, / brücke.js / evo.md / geo.md / index.html / picosso.js / qi-iqq.js / vector-system.js / vector.ankunft.js / vector.energie.js / vector.flow.js / vector.pover.js / vector.schlag.js / vector.tiefe.js / vis.js</pre>
+<p><b>So liest R die Leiter:</b> t → T → NC → L → R → boerse / industry / kernel / markt → BOOT.geo → ROOT.tmp<br>
+<b>Comic-Start bleibt:</b> ANIME / MANGA → COMIC CAPTURE → 3 Panels = 1 Seite.</p></div>
+<div class="box"><h2>6 · ZEUGE — nur anhängen</h2><pre id="zeuge">Bereit. HALT = ZIEL.</pre></div>
+
+<script>
+const SPROSSEN=[
+["H","HALT","halten, Zeuge"],
+["B","BERECHNEN","B=(der+die+das)/3"],
+["T","TRAGEN","1 Schritt tragen"],
+["Q","QUELLE","woher? EIGEN"],
+["D","DURCHGANG","durch MITTE 41"],
+["F","FORMEN","Form fertig"],
+["T","CAPTURE","→ COMIC"]];
+let li=0, hi=0, zeuge=[];
+const STORIES=[
+["ANIME 01 — R LEITER","R ist Leiter. K will hoch. Sturm frisst alle 8s einen R. 1 R muss stehen bleiben."],
+["MANGA 01 — MITTE 41","Mitte 41 hält. K läuft 1 Feld. R hält Linie. HOME 40 = Ziel."],
+["ANIME 02 — STROM","Strom kommt von unten. R trägt Strom hoch. Content wird Story. 3 Panels = 1 Seite."]];
+function render(){
+ document.getElementById("leiter").innerHTML=SPROSSEN.map((s,i)=>`<div class="rung ${i<li?'on':''}" onclick="step(${i})"><b>${s[0]}</b><small>${s[1]}</small><small>${s[2]}</small></div>`).join("");
+ document.getElementById("hb").innerHTML=SPROSSEN.map((s,i)=>`<div class="rung ${i<hi?'on':''}" onclick="hstep(${i})"><b>${s[0]}</b><small>${s[1]}</small></div>`).join("");
+ document.getElementById("leiterOut").textContent=`Sprosse ${li} / 7 — ${li>=7?"HALT = ZIEL":"HALT = OFFEN"}`;
+ document.getElementById("hbOut").textContent=`H B T Q D F T: ${hi} / 7 — ${hi>=7?"T → COMIC ERREICHT":"HALT = OFFEN"}`;
+ document.getElementById("zeuge").textContent=zeuge.length?zeuge.map((z,i)=>`${i+1}. ${z}`).join("\n"):"Bereit. HALT = ZIEL.";
+}
+function step(i){ if(i!==li){alert("Kein Springen. Nächste Sprosse ist "+(li+1));return;} li++; zeuge.push(`LEITER Sprosse ${li}: ${SPROSSEN[i][1]} — HALT`); render(); }
+function hstep(i){ if(i!==hi){alert("Reihenfolge: H B T Q D F T — nächste ist "+SPROSSEN[hi][0]);return;} hi++; zeuge.push(`HBTQDFT ${hi}/7: ${SPROSSEN[i][1]}${hi===7?" → COMIC CAPTURE":""}`); render(); }
+function strom(){ const g=+document.getElementById("geben").value, n=+document.getElementById("nehmen").value; const ok=g>n; document.getElementById("stromOut").innerHTML=ok?`<span class="ok">YA — GEBEN ${g} > NEHMEN ${n} — Rest ${g-n} — STROM DA → LEITER DARF TRAGEN</span>`:`HALT = OFFEN — GEBEN <= NEHMEN — erst auffüllen, kein Capture`; if(ok) zeuge.push(`STROM: GEBEN ${g} > NEHMEN ${n} — Rest ${g-n}`); render(); }
+function stories(){ document.getElementById("stories").innerHTML=STORIES.map((s,i)=>`<button onclick="pick(${i})">${s[0]}</button><span>${s[1]}</span><br>`).join(""); }
+function pick(i){ document.getElementById("storyOut").innerHTML=`<b>${STORIES[i][0]}</b> — ${STORIES[i][1]}`; document.getElementById("titel").value=STORIES[i][0]; zeuge.push(`STORY GEWÄHLT: ${STORIES[i][0]}`); render(); }
+function capture(){ if(hi<7){alert("Erst H B T Q D F T durch — T muss zu Comic. Aktuell "+hi+"/7");return;} const c={zeit:new Date().toISOString(),titel:document.getElementById("titel").value,held:document.getElementById("held").value,k:document.getElementById("k").value,r:document.getElementById("r").value,p1:document.getElementById("p1").value,p2:document.getElementById("p2").value,p3:document.getElementById("p3").value}; document.getElementById("captureOut").textContent=JSON.stringify(c,null,2); zeuge.push(`COMIC CAPTURE: ${c.titel} — ${c.held} — P1/P2/P3 gesetzt — HALT = ZIEL`); try{localStorage.setItem("R_LEITER_COMIC_ZEUGE",JSON.stringify(zeuge))}catch(e){} render(); }
+function exportZeuge(){ const b=new Blob([JSON.stringify({version:"R-LEITER-1",erstellt:new Date().toISOString(),zeuge},null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="r-leiter-comic-zeuge.json"; a.click(); }
+function neu(){ hi=0; li=0; zeuge.push("NEUER COMIC — ZEUGE bleibt"); render(); }
+document.getElementById("foto").addEventListener("change",e=>{ const f=e.target.files[0]; if(!f) return; const u=URL.createObjectURL(f); document.getElementById("fotoOut").innerHTML=`<img src="${u}" style="max-width:100%;border:1px solid #555;border-radius:8px"><br>${f.name} — nur im Browser gezeigt, keine Server-Kopie.`; zeuge.push(`FOTO: ${f.name} — Browser-Upload, Zeuge`); render(); });
+stories(); render();
+</script></body></html>
